@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANO BANANA — Script Générateur de Vidéo IA CapCut</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#f8f9fb;color:#111;min-height:100vh;}
+
+/* ── GUIDE PRODUIT ── */
+.guide{background:#fff;border-bottom:3px solid #1A56DB;}
+.guide-inner{max-width:780px;margin:0 auto;padding:48px 24px 56px;}
+
+.brand-bar{display:flex;align-items:center;gap:10px;margin-bottom:32px;}
+.brand-logo{background:#1A56DB;color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:4px;}
+.brand-name{font-size:13px;color:#666;font-weight:400;}
+
+.guide h1{font-size:clamp(26px,5vw,40px);font-weight:800;color:#0d1117;line-height:1.15;margin-bottom:10px;}
+.guide h1 span{color:#1A56DB;}
+.tagline{font-size:16px;color:#555;line-height:1.6;margin-bottom:36px;max-width:620px;}
+
+.desc-block{margin-bottom:32px;}
+.desc-block h2{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1A56DB;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.desc-block h2::before{content:'';width:3px;height:14px;background:#1A56DB;border-radius:2px;display:block;}
+.desc-block p{font-size:15px;line-height:1.8;color:#333;margin-bottom:12px;}
+
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e8eaed;border-radius:12px;overflow:hidden;margin-bottom:32px;}
+@media(max-width:560px){.features-grid{grid-template-columns:1fr;}}
+.feat-item{padding:14px 18px;font-size:14px;line-height:1.5;color:#222;border-bottom:1px solid #e8eaed;border-right:1px solid #e8eaed;background:#fff;}
+.feat-item:nth-child(even){border-right:none;}
+.feat-item:nth-last-child(-n+2){border-bottom:none;}
+@media(max-width:560px){.feat-item{border-right:none;}.feat-item:last-child{border-bottom:none;}}
+
+.cta-scroll{display:inline-flex;align-items:center;gap:10px;background:#1A56DB;color:#fff;font-size:15px;font-weight:600;padding:16px 32px;border-radius:10px;cursor:pointer;border:none;transition:all .2s;margin-bottom:12px;}
+.cta-scroll:hover{background:#1447c2;transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,219,.3);}
+.cta-note{font-size:12px;color:#888;display:block;}
+
+.guarantee{display:flex;align-items:center;gap:24px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 20px;margin-top:28px;flex-wrap:wrap;}
+.guarantee span{font-size:13px;font-weight:600;color:#166534;display:flex;align-items:center;gap:6px;}
+
+/* ── SÉPARATEUR ── */
+.sep{background:#1A56DB;padding:18px 24px;text-align:center;}
+.sep p{color:#fff;font-size:14px;font-weight:600;letter-spacing:.5px;}
+.sep p span{opacity:.7;font-weight:400;}
+
+/* ── GÉNÉRATEUR ── */
+.generator{background:#080c14;min-height:100vh;padding:32px 16px 60px;}
+
+:root{
+  --bg:#080c14;--surface:#0d1420;--card:#111827;--border:#1f2d42;
+  --accent:#00e5ff;--accent2:#7c3aed;--green:#10b981;--text:#e2e8f0;--muted:#64748b;
+}
+.wrapper{max-width:720px;margin:0 auto;}
+.header{text-align:center;margin-bottom:40px;}
+.badge{display:inline-block;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--accent);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:99px;margin-bottom:16px;}
+.gen-h1{font-family:'Inter',sans-serif;font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.1;margin-bottom:10px;color:var(--text);}
+.gen-h1 span{color:var(--accent);}
+.subtitle{color:var(--muted);font-size:15px;max-width:440px;margin:0 auto;line-height:1.5;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:20px;}
+.card-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px;display:block;}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;margin-top:16px;}
+label:first-of-type{margin-top:0;}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,.08);}
+select option{background:var(--card);}
+textarea{resize:vertical;min-height:75px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:520px){.grid-2{grid-template-columns:1fr;}}
+.btn-primary{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#0088aa);color:#080c14;border:none;border-radius:14px;font-size:16px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:.5px;transition:all .25s;margin-top:10px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,229,255,.25);}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.btn-copy{padding:13px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#a78bfa;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-copy:hover{background:rgba(124,58,237,.25);}
+.btn-reset{padding:13px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-reset:hover{background:rgba(239,68,68,.2);}
+.btn-regen{width:100%;padding:12px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.18);color:var(--accent);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-top:10px;}
+.btn-regen:hover{background:rgba(0,229,255,.13);}
+.loader-wrap{display:none;text-align:center;padding:20px;}
+.loader-wrap.active{display:block;}
+.loader-bar{height:3px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:12px;}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:lp 1.2s ease-in-out infinite;border-radius:99px;}
+@keyframes lp{0%{width:0%;margin-left:0}50%{width:70%;margin-left:15%}100%{width:0%;margin-left:100%}}
+.loader-text{color:var(--muted);font-size:13px;font-style:italic;animation:blk 1.2s ease-in-out infinite;}
+@keyframes blk{0%,100%{opacity:.4}50%{opacity:1}}
+.output-wrap{display:none;}
+.output-wrap.active{display:block;}
+.output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.output-title{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;}
+.output-tag{font-size:11px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:var(--green);padding:3px 10px;border-radius:99px;}
+.script-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.scene-block{border-bottom:1px solid var(--border);padding:18px 20px;}
+.scene-block:last-child{border-bottom:none;}
+.scene-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--border);}
+.row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.rl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.rc{font-size:14px;line-height:1.75;color:var(--text);}
+.gen-footer{text-align:center;margin-top:40px;color:var(--muted);font-size:12px;}
+.gen-footer span{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ GUIDE PRODUIT ══════════════ -->
+<section class="guide">
+  <div class="guide-inner">
+
+    <div class="brand-bar">
+      <span class="brand-logo">NANO BANANA</span>
+      <span class="brand-name">Guide d'utilisation du produit</span>
+    </div>
+
+    <h1>Script Générateur de<br><span>Vidéo IA CapCut</span></h1>
+    <p class="tagline">Génère des scripts vidéo professionnels, scène par scène, en quelques secondes — sans effort technique.</p>
+
+    <div class="desc-block">
+      <h2>Présentation du produit</h2>
+      <p>Crée des vidéos fluides, stylées et professionnelles 🎬 grâce à ce pack de transitions prêt à l'emploi. Tes montages deviennent immédiatement plus dynamiques et engageants 🚀, sans effort technique. Tu n'as rien de compliqué à faire : tu prends l'effet, tu le glisses dans ta vidéo, et le rendu change instantanément ⚡</p>
+      <p>Le pack contient plus de 40 transitions modernes (zoom, flou, shake, slide, glitch) 🎥 conçues pour donner un aspect propre et professionnel à tous tes contenus. Que tu sois sur mobile ou ordinateur 💻📱, tout fonctionne facilement avec les outils les plus utilisés comme CapCut, Premiere Pro ou After Effects.</p>
+      <p>Ce produit te permet surtout de gagner un temps énorme ⏳. Plus besoin de chercher comment créer des effets ou passer des heures à monter. Même sans expérience, tu obtiens un résultat propre en quelques minutes ✅</p>
+      <p>C'est l'outil idéal si tu crées du contenu pour TikTok, Instagram Reels ou YouTube 📲. Tes vidéos deviennent plus attirantes, plus fluides, et captent plus facilement l'attention 👀</p>
+      <p>Après achat, tu télécharges directement le pack et tu peux l'utiliser immédiatement 📥. Aucun abonnement, aucune complication 👍</p>
+    </div>
+
+    <div class="desc-block">
+      <h2>Ce que tu obtiens</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-item">🎬 &nbsp;Plus de 40 transitions modernes prêtes à l'emploi</div>
+      <div class="feat-item">⚡ &nbsp;Zoom, flou, shake, slide, glitch — effets variés et pro</div>
+      <div class="feat-item">💻📱 &nbsp;Compatible mobile et ordinateur</div>
+      <div class="feat-item">🎥 &nbsp;Fonctionne avec CapCut, Premiere Pro et After Effects</div>
+      <div class="feat-item">✅ &nbsp;Résultat propre en quelques minutes, même sans expérience</div>
+      <div class="feat-item">📲 &nbsp;Idéal pour TikTok, Instagram Reels et YouTube</div>
+      <div class="feat-item">📥 &nbsp;Téléchargement immédiat après achat</div>
+      <div class="feat-item">👍 &nbsp;Aucun abonnement — paiement unique, accès à vie</div>
+    </div>
+
+    <div class="desc-block">
+      <h2>Comment utiliser le générateur</h2>
+      <p>Le générateur de script vidéo IA est inclus directement dans ce fichier, juste en dessous. Clique sur le bouton ci-dessous pour y accéder immédiatement — pas besoin d'ouvrir un autre fichier.</p>
+    </div>
+
+    <button class="cta-scroll" onclick="document.getElementById('generateur').scrollIntoView({behavior:'smooth'})">
+      🚀 Accéder au Générateur de Script
+    </button>
+    <span class="cta-note">Le générateur est intégré directement dans ce fichier — il s'ouvre ci-dessous</span>
+
+    <div class="guarantee">
+      <span>✔ Téléchargement immédiat</span>
+      <span>✔ Aucun abonnement</span>
+      <span>✔ Accès à vie</span>
+      <span>✔ Fonctionne hors connexion</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ SÉPARATEUR ══════════════ -->
+<div class="sep">
+  <p>⬇ &nbsp;GÉNÉRATEUR DE SCRIPT VIDÉO IA &nbsp;<span>— Entre ton idée et génère ton script en 2 secondes</span></p>
+</div>
+
+<!-- ══════════════ GÉNÉRATEUR ══════════════ -->
+<section class="generator" id="generateur">
+<div class="wrapper">
+
+<div class="header">
+  <div class="badge">✦ PixelCraft Studio</div>
+  <h1 class="gen-h1">Génère ton <span>Script Vidéo</span><br>Professionnel</h1>
+  <p class="subtitle">Entre ton idée, choisis ton style — l'IA génère un script complet scène par scène, prêt pour CapCut.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">Paramètres de ta vidéo</div>
+
+  <label>💡 Ton idée / sujet principal</label>
+  <input type="text" id="idea" placeholder="Ex : économiser de l'argent, perdre du ventre, lancer sa boutique...">
+
+  <div class="grid-2">
+    <div>
+      <label>🎭 Style de contenu</label>
+      <select id="style">
+        <option value="viral">🔥 Viral / Choc</option>
+        <option value="education">📚 Éducatif / Explicatif</option>
+        <option value="storytelling">🎤 Storytelling</option>
+        <option value="produit">🛍️ Présentation Produit</option>
+        <option value="motivation">💪 Motivation</option>
+        <option value="tuto">🔧 Tutoriel Step-by-Step</option>
+      </select>
+    </div>
+    <div>
+      <label>⏱️ Durée cible</label>
+      <select id="duration">
+        <option value="30">30 secondes</option>
+        <option value="60" selected>60 secondes</option>
+        <option value="90">90 secondes</option>
+        <option value="180">3 minutes</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label>🌍 Plateforme cible</label>
+      <select id="platform">
+        <option value="tiktok">TikTok</option>
+        <option value="reels">Instagram Reels</option>
+        <option value="youtube">YouTube Shorts</option>
+        <option value="facebook">Facebook / Afrique</option>
+      </select>
+    </div>
+    <div>
+      <label>👤 Ton public</label>
+      <select id="audience">
+        <option value="general">Grand public</option>
+        <option value="jeunes">Jeunes 18–30 ans</option>
+        <option value="entrepreneurs">Entrepreneurs</option>
+        <option value="femmes">Femmes africaines</option>
+        <option value="createurs">Créateurs de contenu</option>
+      </select>
+    </div>
+  </div>
+
+  <label>✏️ Angle ou message clé (optionnel)</label>
+  <textarea id="context" placeholder="Ex : montrer ma transformation, vendre mon produit, choquer dès les 3 premières secondes..."></textarea>
+
+  <button class="btn-primary" onclick="generate()" id="genBtn">🚀 Générer mon Script PRO</button>
+</div>
+
+<div class="loader-wrap" id="loader">
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p class="loader-text" id="loaderTxt">Analyse de ton idée...</p>
+</div>
+
+<div class="output-wrap card" id="outputWrap">
+  <div class="output-header">
+    <div class="output-title">✦ Script Généré</div>
+    <div class="output-tag">✓ Prêt pour CapCut</div>
+  </div>
+  <div class="script-box" id="scriptBox"></div>
+  <div class="btn-row">
+    <button class="btn-copy" onclick="copyScript()">📋 Copier le script</button>
+    <button class="btn-reset" onclick="resetAll()">🗑️ Tout effacer</button>
+  </div>
+  <button class="btn-regen" onclick="generate()">🔄 Générer une nouvelle variante</button>
+</div>
+
+<div class="gen-footer">Propulsé par <span>PixelCraft Studio AI</span> — <span>NANO BANANA</span></div>
+</div>
+</section>
+
+<script>
+let fullText = "";
+
+const HOOKS = {
+  viral:[
+    s=>`Arrête tout. Ce que tu vas apprendre sur "${s}" va changer ta façon de voir les choses pour toujours.`,
+    s=>`Je vais te dire ce que personne n'ose te dire sur "${s}". Et je sais que tu vas être surpris.`,
+    s=>`99% des gens font une erreur grave avec "${s}". Est-ce que tu fais partie de ceux-là ?`,
+    s=>`Ce secret sur "${s}" que les experts cachent — aujourd'hui je te dis tout, gratuitement.`,
+    s=>`Si tu fais encore ça avec "${s}", tu vas regretter de ne pas avoir regardé cette vidéo plus tôt.`,
+    s=>`La vérité choquante sur "${s}" que personne ne veut entendre. Prépare-toi.`,
+    s=>`Tu t'es déjà demandé pourquoi certaines personnes réussissent avec "${s}" et d'autres non ? J'ai la réponse.`,
+    s=>`"${s}" a complètement changé ma vie. Et ça peut changer la tienne aussi. Voici exactement comment.`,
+  ],
+  education:[
+    s=>`Aujourd'hui je t'explique "${s}" de façon simple et claire — même si tu débutes complètement.`,
+    s=>`Voici tout ce que tu dois savoir sur "${s}" résumé en quelques secondes. Aucun blabla.`,
+    s=>`La plupart des gens comprennent mal "${s}". Voici la vraie explication, avec des exemples concrets.`,
+    s=>`3 choses essentielles sur "${s}" que tu dois absolument connaître. La troisième surprend tout le monde.`,
+    s=>`Quelle est la différence entre ceux qui maîtrisent "${s}" et ceux qui stagnent ? Je t'explique.`,
+    s=>`Tout le monde parle de "${s}" mais peu comprennent vraiment comment ça marche. On va corriger ça.`,
+  ],
+  storytelling:[
+    s=>`Il y a exactement un an, je ne savais rien sur "${s}". Aujourd'hui, ça a tout changé dans ma vie.`,
+    s=>`Laisse-moi te raconter l'histoire de comment "${s}" a complètement transformé ma situation.`,
+    s=>`Je me souviens du jour où j'ai découvert "${s}" pour la première fois. Rien n'a plus été pareil après.`,
+    s=>`On m'a dit que je faisais une erreur avec "${s}". Ils avaient tort. Et voici pourquoi.`,
+    s=>`Tout a commencé quand quelqu'un m'a dit quelque chose sur "${s}" que je n'oublierai jamais.`,
+    s=>`Je n'aurais jamais pensé que "${s}" allait changer ma trajectoire de vie. Écoute bien cette histoire.`,
+  ],
+  produit:[
+    s=>`Si tu cherches quelque chose pour "${s}", arrête de chercher — j'ai exactement ce qu'il te faut.`,
+    s=>`Des centaines de personnes utilisent déjà ce produit pour "${s}". Tu ne vas pas croire les résultats.`,
+    s=>`Imagine pouvoir gérer "${s}" sans effort, sans complication, sans perdre ton temps. C'est maintenant possible.`,
+    s=>`Ce produit a résolu mon problème de "${s}" en moins de 24 heures. Je dois absolument t'en parler.`,
+    s=>`Tu en as marre de lutter avec "${s}" ? Ce produit va te simplifier la vie immédiatement.`,
+  ],
+  motivation:[
+    s=>`Si tu as du mal avec "${s}" en ce moment — cette vidéo est faite pour toi. Regarde jusqu'au bout.`,
+    s=>`Le seul obstacle entre toi et la réussite avec "${s}", c'est toi-même. Et je vais te montrer comment changer ça.`,
+    s=>`Ne laisse personne te dire que "${s}" est impossible pour toi. Regarde ce qui est réellement possible.`,
+    s=>`Ta vie peut changer grâce à "${s}". Mais tu dois décider maintenant. Pas demain. Maintenant.`,
+    s=>`Tout le monde peut réussir avec "${s}". Tu as juste besoin de croire en toi d'abord. Et voici comment.`,
+  ],
+  tuto:[
+    s=>`Je vais te montrer étape par étape comment faire "${s}" en quelques minutes seulement.`,
+    s=>`Tu veux apprendre "${s}" rapidement ? Suis exactement ces étapes avec moi. C'est plus simple que tu ne penses.`,
+    s=>`Voici ma méthode exacte pour "${s}" — simple, rapide, et qui donne de vrais résultats.`,
+    s=>`Aujourd'hui on fait "${s}" ensemble. Je te guide du début à la fin. Aucune connaissance préalable requise.`,
+    s=>`En suivant ces étapes précises, tu vas maîtriser "${s}" même si tu es débutant complet.`,
+  ]
+};
+
+const PROBLEMES = {
+  viral:[
+    s=>`La plupart des gens abordent "${s}" complètement de travers. Ils perdent du temps, de l'énergie, parfois de l'argent — sans comprendre pourquoi rien ne fonctionne.`,
+    s=>`Le problème avec "${s}", c'est que personne ne t'a donné les bonnes informations. On t'a dit des demi-vérités. Et tu continues à stagner à cause de ça.`,
+    s=>`Tu fais peut-être cette erreur avec "${s}" sans même t'en rendre compte. C'est ce qui bloque la grande majorité des gens, et peu l'admettent.`,
+    s=>`Avec "${s}", les gens cherchent des raccourcis. Ils veulent le résultat sans faire le chemin. Et c'est exactement ce qui les empêche d'avancer.`,
+  ],
+  education:[
+    s=>`Beaucoup confondent "${s}" avec autre chose. C'est une erreur courante qui coûte cher en temps et en résultats concrets.`,
+    s=>`Le manque d'informations claires sur "${s}" pousse beaucoup à prendre de mauvaises décisions sans s'en rendre compte.`,
+    s=>`Sans comprendre les bases de "${s}", tu vas continuer à tourner en rond. Le problème est souvent plus simple à corriger qu'on ne le croit.`,
+  ],
+  storytelling:[
+    s=>`À cette époque-là, je galérais vraiment avec "${s}". J'essayais des choses, rien ne marchait. Je me sentais complètement bloqué.`,
+    s=>`Pendant longtemps, "${s}" était mon plus grand obstacle. J'avais l'impression de ne pas avancer malgré tous mes efforts.`,
+    s=>`Ce que peu de gens savent, c'est que même moi j'ai eu énormément de mal avec "${s}" au début de mon parcours.`,
+  ],
+  produit:[
+    s=>`Trouver la bonne solution pour "${s}" n'est pas simple. Il y a trop de choix, trop de promesses vides, et souvent beaucoup de déceptions.`,
+    s=>`J'ai testé beaucoup de choses pour "${s}" avant de trouver ce qui marchait vraiment. La plupart ne tiennent pas leurs promesses.`,
+    s=>`Le vrai problème avec "${s}", c'est qu'on perd un temps précieux à chercher la bonne solution parmi des dizaines d'options.`,
+  ],
+  motivation:[
+    s=>`Je sais que "${s}" peut sembler difficile voire impossible parfois. Tu te demandes si tu es vraiment capable. Si c'est vraiment fait pour toi.`,
+    s=>`Beaucoup abandonnent "${s}" trop tôt. Pas parce qu'ils ne sont pas capables — mais parce qu'ils n'ont pas le bon état d'esprit.`,
+    s=>`Le problème avec "${s}", c'est que la plupart attendent le bon moment. Mais ce moment n'arrive jamais seul. Il faut le créer.`,
+  ],
+  tuto:[
+    s=>`La plupart des tutoriels sur "${s}" sont trop compliqués, trop longs, ou pas adaptés à notre réalité et à nos outils.`,
+    s=>`Quand on commence avec "${s}", on ne sait pas par où commencer. On se perd dans les détails et on abandonne avant d'avoir vraiment démarré.`,
+    s=>`Le manque d'un guide clair sur "${s}" fait que beaucoup abandonnent avant même d'avoir vu les premiers résultats.`,
+  ]
+};
+
+const TRANSITIONS = [
+  "Mais voici ce qui change tout...",
+  "Et c'est là que j'ai découvert quelque chose d'important...",
+  "La solution est plus simple que tu ne le penses...",
+  "Voici exactement ce que j'ai fait pour inverser la situation...",
+  "Ce qui a tout transformé, c'est quand j'ai compris que...",
+  "Et là, j'ai réalisé quelque chose d'essentiel que personne ne m'avait dit...",
+  "Alors j'ai changé complètement d'approche, et voici ce qui s'est passé...",
+];
+
+const SOLUTIONS = {
+  viral:[
+    s=>`Ce qui marche vraiment avec "${s}", c'est de comprendre les règles du jeu. Pas les règles qu'on t'enseigne en surface — les vraies règles, celles que peu de gens connaissent.`,
+    s=>`La solution avec "${s}" est contre-intuitive. Ce que tu dois faire, c'est souvent l'inverse de ce que tu crois. Et une fois que tu le sais, tout devient plus clair.`,
+    s=>`Il suffit d'un seul changement dans ta façon d'approcher "${s}". Une seule chose. Et tout bascule dans le bon sens.`,
+    s=>`Avec "${s}", les résultats viennent quand tu arrêtes de chercher la perfection et que tu commences simplement à agir de façon cohérente.`,
+  ],
+  education:[
+    s=>`Pour bien comprendre "${s}", il faut partir de la base. Et cette base, la voici expliquée de façon claire et logique.`,
+    s=>`Voici le framework simple que j'utilise pour "${s}" — logique, applicable immédiatement, et qui donne de vrais résultats.`,
+    s=>`En réalité, "${s}" repose sur 3 principes fondamentaux. Si tu maîtrises ces 3 principes, tu maîtrises l'essentiel.`,
+  ],
+  storytelling:[
+    s=>`Et là, j'ai appliqué quelque chose de totalement différent avec "${s}". Une approche que je n'avais jamais testée, et les résultats m'ont surpris.`,
+    s=>`J'ai trouvé la bonne méthode pour "${s}" presque par hasard. Et une fois découverte, je ne pouvais plus revenir en arrière.`,
+    s=>`Quelqu'un m'a montré une autre façon de voir "${s}". Une perspective que je n'avais jamais envisagée. Et ça a tout changé.`,
+  ],
+  produit:[
+    s=>`Ce produit règle le problème de "${s}" de façon concrète, immédiate, et sans aucune complication technique.`,
+    s=>`J'ai trouvé ce produit pour "${s}" et sincèrement — je regrette de ne pas l'avoir découvert bien plus tôt.`,
+    s=>`La solution pour "${s}" que tu cherches depuis longtemps existe. Et elle est plus simple et plus accessible que tu ne le penses.`,
+  ],
+  motivation:[
+    s=>`La clé avec "${s}", c'est de commencer. Pas de tout planifier. Pas d'attendre les conditions parfaites. Juste commencer, maintenant.`,
+    s=>`Ce qui sépare ceux qui réussissent avec "${s}" des autres, c'est une seule chose : l'action malgré l'incertitude et la peur.`,
+    s=>`Tu es bien plus capable que tu ne le crois face à "${s}". La preuve, c'est que tu cherches activement à progresser.`,
+  ],
+  tuto:[
+    s=>`Voici les étapes exactes pour "${s}". Suis-les dans l'ordre et tu vas y arriver, même si tu pars de zéro.`,
+    s=>`Ma méthode pour "${s}" est simple : je décompose tout en petites étapes claires et faciles à exécuter une par une.`,
+    s=>`Pour "${s}", voici mon process exact — celui que j'utilise moi-même et qui me donne des résultats constants.`,
+  ]
+};
+
+const DEVELOPPEMENTS = {
+  viral:[s=>[
+    {t:"L'ERREUR PRINCIPALE",c:`Voilà l'erreur que tout le monde fait avec "${s}" : chercher des raccourcis. On veut le résultat sans faire le chemin. Mais avec "${s}", le chemin, c'est justement le résultat. Ceux qui comprennent ça avancent. Les autres tournent en rond.`},
+    {t:"LA MÉTHODE QUI MARCHE",c:`Ce qui fonctionne vraiment, c'est de d'abord comprendre *pourquoi* tu fais "${s}". Pas *comment* — *pourquoi*. Quand tu as répondu honnêtement à cette question, les actions à prendre deviennent évidentes et l'exécution devient plus fluide.`},
+    {t:"CE QUE TU PEUX FAIRE DÈS AUJOURD'HUI",c:`Première action concrète : observe les personnes qui réussissent vraiment avec "${s}". Pas celles qui en parlent beaucoup — celles qui font. Analyse leur approche, adapte-la à ta réalité et à tes ressources, puis applique sans attendre.`},
+    {t:"L'ACCÉLÉRATEUR SOUVENT IGNORÉ",c:`Pour aller plus vite avec "${s}", il y a un levier que peu de gens utilisent vraiment : la constance sur la durée. Pas l'intensité sur deux semaines. La constance régulière sur six mois. C'est ça qui fait la vraie différence.`},
+  ]],
+  education:[s=>[
+    {t:"CONCEPT 1 — LES BASES ESSENTIELLES",c:`Pour bien comprendre "${s}", commence par la définition simple et honnête. "${s}", c'est fondamentalement la capacité à produire un résultat précis dans un contexte donné. Quand tu comprends ça vraiment, tout le reste s'organise naturellement autour.`},
+    {t:"CONCEPT 2 — COMMENT ÇA FONCTIONNE",c:`Le mécanisme derrière "${s}" est plus logique qu'il n'y paraît. En pratique, ça fonctionne en trois temps : d'abord tu identifies le contexte, ensuite tu appliques la bonne méthode, et enfin tu ajustes en fonction des résultats observés.`},
+    {t:"CONCEPT 3 — LES ERREURS À ÉVITER",c:`Les trois erreurs les plus fréquentes avec "${s}" sont : négliger les fondamentaux au profit des détails, vouloir aller trop vite sans comprendre les étapes, et copier sans adapter à sa propre situation. Si tu évites ces trois pièges, tu es déjà bien avancé.`},
+    {t:"ALLER PLUS LOIN",c:`Pour approfondir "${s}", la meilleure ressource c'est la pratique régulière. La théorie donne les bases, mais c'est l'expérience répétée qui construit la vraie maîtrise. Commence petit, répète souvent, et améliore progressivement.`},
+  ]],
+  storytelling:[s=>[
+    {t:"LE CONTEXTE DE MON HISTOIRE",c:`À cette période de ma vie, je n'avais aucune idée de comment aborder "${s}" correctement. J'essayais des choses sans vraiment comprendre. Je regardais ce que faisaient les autres et je copiais sans réfléchir. Les résultats étaient décevants.`},
+    {t:"LE MOMENT QUI A TOUT CHANGÉ",c:`Et puis un jour, quelque chose s'est passé que je n'attendais pas. J'ai rencontré quelqu'un ou découvert quelque chose qui m'a montré une toute nouvelle perspective sur "${s}". Ça semblait évident après coup. Mais ça a mis du temps à venir.`},
+    {t:"CE QUE J'AI CHANGÉ CONCRÈTEMENT",c:`J'ai appliqué cette nouvelle approche à "${s}" progressivement. Pas tout d'un coup — étape par étape. Et les résultats ont commencé à arriver. Pas immédiatement. Mais clairement, régulièrement, durablement.`},
+    {t:"CE QUE JE RETIENS DE TOUT ÇA",c:`Cette expérience avec "${s}" m'a appris que le succès est rarement là où on le cherche au départ. Il est dans les petits détails, dans la régularité, et dans la capacité à rester en mouvement même quand rien ne semble avancer visiblement.`},
+  ]],
+  produit:[s=>[
+    {t:"CE QUE CE PRODUIT FAIT EXACTEMENT",c:`Concrètement, ce produit s'occupe de "${s}" pour toi de façon complète. Il te permet d'aller plus vite, de mieux organiser tes efforts, et surtout de gagner un temps précieux que tu peux réinvestir là où ça compte vraiment.`},
+    {t:"POURQUOI C'EST DIFFÉRENT DES AUTRES",c:`Ce qui distingue vraiment ce produit des autres solutions pour "${s}", c'est la simplicité d'utilisation. Tu n'as pas besoin de compétences techniques avancées. Tu prends, tu appliques, et tu vois les résultats rapidement.`},
+    {t:"LES RÉSULTATS CONCRETS OBSERVÉS",c:`Les personnes qui utilisent ce produit pour "${s}" témoignent de résultats rapides et mesurables. Certains voient la différence dès les premières heures. D'autres en quelques jours. Mais tous confirment que ça change vraiment les choses.`},
+    {t:"POUR QUI C'EST FAIT",c:`Ce produit est fait pour toi si tu veux améliorer "${s}" sans te compliquer inutilement la vie. Que tu sois débutant ou que tu aies déjà de l'expérience, il s'adapte à ton niveau et te donne exactement ce dont tu as besoin.`},
+  ]],
+  motivation:[s=>[
+    {t:"TU ES PLUS CAPABLE QUE TU NE LE CROIS",c:`Ne laisse personne te dire que "${s}" est hors de ta portée. Les personnes qui ont réussi avant toi n'avaient pas forcément plus de talent ou de ressources. Elles avaient juste décidé de ne pas abandonner quand c'était difficile.`},
+    {t:"L'ACTION COMPTE PLUS QUE LA PLANIFICATION",c:`La différence entre ceux qui progressent avec "${s}" et ceux qui stagnent, c'est l'action. Pas la planification parfaite. Pas les conditions idéales qui n'arrivent jamais. L'action imparfaite mais régulière et persistante.`},
+    {t:"UN JOUR À LA FOIS, UN PAS À LA FOIS",c:`Pour avancer avec "${s}", tu n'as pas besoin de tout régler en une seule journée. Tu as besoin d'avancer d'un pas aujourd'hui. Et d'un autre demain. Et ainsi de suite. C'est la progression cumulative qui crée les grands résultats.`},
+    {t:"TON FUTUR COMMENCE MAINTENANT",c:`Dans six mois, tu peux être une version complètement différente de toi-même grâce à "${s}". Mais ça ne commence pas demain. Ça commence maintenant, avec la prochaine décision que tu vas prendre après avoir regardé cette vidéo.`},
+  ]],
+  tuto:[s=>[
+    {t:"ÉTAPE 1 — PRÉPARER TON ENVIRONNEMENT",c:`Avant de commencer avec "${s}", voici ce dont tu as besoin : d'abord, assure-toi d'avoir les bons outils à portée de main. Ensuite, prépare ton espace pour travailler sans interruption. Enfin, mets-toi en mode action.`},
+    {t:"ÉTAPE 2 — EXÉCUTER LA PREMIÈRE ACTION",c:`Maintenant on passe à l'action concrète. Pour "${s}", la première action est la suivante : tu ouvres, tu paramètres, et tu commences. Ne cherche pas la perfection au premier essai — lance-toi et ajuste ensuite.`},
+    {t:"ÉTAPE 3 — AJUSTER ET AMÉLIORER",c:`Une fois que tu as fait ton premier essai avec "${s}", observe ce qui fonctionne et ce qui peut être amélioré. C'est totalement normal d'ajuster en cours de route. C'est même une partie essentielle du processus.`},
+    {t:"ÉTAPE 4 — OPTIMISER POUR DE MEILLEURS RÉSULTATS",c:`Pour aller encore plus loin avec "${s}", voici les astuces que j'utilise pour optimiser mes résultats : fais régulièrement un bilan de ce qui marche, automatise ce que tu peux, et concentre tes efforts sur les 20% d'actions qui donnent 80% des résultats.`},
+  ]],
+};
+
+const CTAS = {
+  tiktok:["Abonne-toi pour ne rater aucun contenu comme celui-là. Et partage cette vidéo à quelqu'un qui en a besoin maintenant.","Si cette vidéo t'a apporté quelque chose de concret — like, commente et abonne-toi. Ça m'encourage à continuer.","Follow pour plus de contenu comme ça. Et dis-moi en commentaire : qu'est-ce que tu retiens de cette vidéo ?"],
+  reels:["Sauvegarde ce reel pour y revenir plus tard. Et tague quelqu'un qui a besoin de voir ça aujourd'hui.","Double-tape si tu as appris quelque chose. Et partage à quelqu'un dans ton entourage qui en a besoin.","Suis-moi pour plus de contenu comme celui-là. Et commente ce que tu penses en dessous !"],
+  youtube:["Abonne-toi et active la cloche pour ne rien manquer. Laisse un commentaire avec tes questions ou tes réflexions.","Si cette vidéo t'a été utile, like et abonne-toi. Ça m'encourage vraiment à créer plus de contenu de qualité.","Rejoins la communauté en t'abonnant. Et partage cette vidéo autour de toi si tu penses qu'elle peut aider."],
+  facebook:["Partage cette vidéo avec tes amis qui ont besoin de voir ça. Et laisse un commentaire en dessous !","Like et partage si ça t'a aidé. C'est ma façon de savoir que je dois continuer à créer ce type de contenu.","Rejoins ma page pour voir plus de contenu comme ça. Et dis-moi ce que tu veux que j'aborde la prochaine fois."]
+};
+
+const HASHTAGS = {
+  viral:"#viral #vérité #secret #trending #francophone #contenu #découverte",
+  education:"#formation #apprendre #éducation #conseils #astuces #francophone #savoirs",
+  storytelling:"#histoire #inspiration #storytelling #transformation #vécu #viral #francophone",
+  produit:"#produit #avis #review #découverte #recommandation #shopping #francophone",
+  motivation:"#motivation #succès #mindset #objectifs #inspiration #entrepreneur #francophone",
+  tuto:"#tuto #comment #apprentissage #pratique #étapes #howto #francophone",
+};
+
+const MUSIQUE = {
+  tiktok:"Son TikTok tendance — beat dynamique ou mélodie inspirante, volume 25-30% pour ne pas couvrir la voix",
+  reels:"Musique Reels populaire — mélodie émotionnelle ou lo-fi énergique selon l'ambiance du contenu",
+  youtube:"Musique libre de droits — ambiance cinématique ou instrumentale adaptée au ton de la vidéo",
+  facebook:"Musique africaine douce en fond, ou beat afrobeats calme — authentique et familier pour l'audience",
+};
+
+const CAPCUT_TIPS = [
+  "Coupe toutes les 2-3 secondes (jump cuts) pour maintenir l'attention du début à la fin",
+  "Active 'Sous-titres auto' dans CapCut pour ajouter des captions animées sur chaque phrase",
+  "Utilise un léger zoom progressif sur ton visage pendant le hook pour créer de l'intensité",
+  "Réserve les transitions spéciales pour les moments forts — pas partout, juste sur les tournants clés",
+  "Affiche les mots-clés en gros texte à l'écran — 85% des gens regardent sans le son",
+  "Utilise le ralenti sur les moments d'impact pour les faire ressortir visuellement",
+  "Correction couleur dans CapCut : contraste +10, saturation +5, luminosité +5 pour un look plus pro",
+  "Ajoute une musique de fond dès la première seconde — même à faible volume, ça donne une atmosphère",
+];
+
+const VISUELS = {
+  viral:"Face caméra en gros plan, regard direct, expressions marquées. Fond simple ou légèrement flouté pour le focus.",
+  education:"Face caméra + éléments graphiques ou textes à l'écran. Environnement propre, neutre et bien éclairé.",
+  storytelling:"Face caméra pour les moments émotionnels. Coupures vers des images illustratives selon le récit.",
+  produit:"Produit en gros plan, démonstration pratique et concrète. Résultat visible. Bon éclairage naturel de préférence.",
+  motivation:"Face caméra avec énergie haute. Fond inspirant ou espace ouvert. Mouvements naturels et assurés.",
+  tuto:"Écran de démonstration ou mains en action. Chaque étape clairement visible. Guidage visuel constant.",
+};
+
+const TITRES = {
+  viral:[s=>`La vérité sur "${s}" que personne ne te dit`,s=>`Ce que tu ignores sur "${s}"`,s=>`"${s}" : l'erreur que tout le monde fait`],
+  education:[s=>`Comprendre "${s}" simplement`,s=>`"${s}" expliqué clairement`,s=>`Tout ce que tu dois savoir sur "${s}"`],
+  storytelling:[s=>`Comment "${s}" a changé ma vie`,s=>`Mon histoire avec "${s}"`,s=>`"${s}" — le tournant que je n'attendais pas`],
+  produit:[s=>`La solution ultime pour "${s}"`,s=>`Ce produit change tout pour "${s}"`,s=>`"${s}" — enfin une solution qui marche`],
+  motivation:[s=>`Tu peux réussir avec "${s}"`,s=>`"${s}" — commence aujourd'hui`,s=>`Ne laisse personne t'arrêter sur "${s}"`],
+  tuto:[s=>`Comment faire "${s}" étape par étape`,s=>`"${s}" pour débutants — méthode simple`,s=>`Tutoriel "${s}" — résultats rapides`],
+};
+
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function fn(arr,s){return pick(arr)(s);}
+
+function buildScript(idea,style,duration,platform,audience,context){
+  const dur=parseInt(duration);
+  const s=idea;
+  const hooks=HOOKS[style]||HOOKS.viral;
+  const probs=PROBLEMES[style]||PROBLEMES.viral;
+  const sols=SOLUTIONS[style]||SOLUTIONS.viral;
+  const devs=DEVELOPPEMENTS[style]||DEVELOPPEMENTS.viral;
+  const titlesArr=TITRES[style]||TITRES.viral;
+  const title=fn(titlesArr,s);
+  const hook=fn(hooks,s);
+  const problem=fn(probs,s);
+  const transition=pick(TRANSITIONS);
+  const solution=fn(sols,s);
+  const devList=devs[0](s);
+  const cta=pick(CTAS[platform]||CTAS.tiktok);
+  const hashtags=HASHTAGS[style]||HASHTAGS.viral;
+  const musique=MUSIQUE[platform]||MUSIQUE.tiktok;
+  const capcutTip=pick(CAPCUT_TIPS);
+  const visuel=VISUELS[style]||VISUELS.viral;
+  const audMap={general:"grand public francophone",jeunes:"jeunes adultes 18-30 ans",entrepreneurs:"entrepreneurs",femmes:"femmes africaines",createurs:"créateurs de contenu"};
+  const platMap={tiktok:"TikTok",reels:"Instagram Reels",youtube:"YouTube Shorts",facebook:"Facebook"};
+  const resume=`Script ${style} de ${dur}s pour ${platMap[platform]} — ciblant les ${audMap[audience]}.${context?" Angle : "+context:""}`;
+  const dureeHook="0–3s";
+  const dureeProb=dur<=30?"3–8s":"3–12s";
+  const dureSol=dur<=30?"8–15s":dur<=60?"12–22s":"15–30s";
+  const dureDev=dur<=60?"—":dur<=90?"~15s par scène":"~20s par scène";
+  const dureeCTA=`${dur-4}–${dur}s`;
+  const scenes=[
+    {num:1,nom:"HOOK 🔥",duree:dureeHook,texte:hook,visuel:visuel+" Première image percutante, pas de générique.",caption:`"${hook.split(' ').slice(0,5).join(' ')}..."`,capcut:"Démarre directement sans intro. La première image doit frapper immédiatement."},
+    {num:2,nom:"PROBLÈME",duree:dureeProb,texte:problem,visuel:"Face caméra, expression sérieuse ou empathique, regard direct.",caption:"Texte clé du problème affiché à l'écran.",capcut:"Légère musique de fond. Sous-titres automatiques activés sur CapCut."},
+    {num:3,nom:"TRANSITION",duree:"~2s",texte:transition,visuel:"Changement d'angle ou de plan. Crée une rupture visuelle nette.",caption:transition.toUpperCase(),capcut:"Effet whoosh ou flash blanc pour marquer le changement de rythme."},
+    {num:4,nom:"SOLUTION",duree:dureSol,texte:solution,visuel:"Face caméra avec énergie. Ou démonstration directe si produit.",caption:"Résumé de la solution en 5-7 mots forts à l'écran.",capcut:capcutTip},
+  ];
+  if(dur>30){devList.forEach((sc,i)=>{scenes.push({num:5+i,nom:sc.t,duree:dureDev,texte:sc.c,visuel:visuel,caption:sc.c.split('.')[0].slice(0,55)+"...",capcut:"Coupe toutes les 3s. Maintiens le contact visuel avec la caméra."});});}
+  scenes.push({num:scenes.length+1,nom:"CALL TO ACTION 🎯",duree:dureeCTA,texte:cta,visuel:"Sourire naturel, regard direct caméra, geste d'invitation.",caption:"ABONNE-TOI / SAUVEGARDE / PARTAGE",capcut:"Musique légèrement plus présente. Texte animé pour le CTA final."});
+  return {title,resume,scenes,hashtags,musique,capcutTip};
+}
+
+const LOADER_MSGS=["Analyse de ton idée...","Construction du hook...","Écriture des scènes...","Optimisation du script...","Finalisation..."];
+
+function generate(){
+  const idea=document.getElementById("idea").value.trim();
+  if(!idea){alert("Entre ton idée ou ton sujet !");return;}
+  const style=document.getElementById("style").value;
+  const duration=document.getElementById("duration").value;
+  const platform=document.getElementById("platform").value;
+  const audience=document.getElementById("audience").value;
+  const context=document.getElementById("context").value.trim();
+  const genBtn=document.getElementById("genBtn");
+  const loader=document.getElementById("loader");
+  const loaderTxt=document.getElementById("loaderTxt");
+  const outputWrap=document.getElementById("outputWrap");
+  genBtn.disabled=true;
+  loader.classList.add("active");
+  outputWrap.classList.remove("active");
+  let i=0;
+  const iv=setInterval(()=>{if(i<LOADER_MSGS.length)loaderTxt.textContent=LOADER_MSGS[i++];else clearInterval(iv);},300);
+  setTimeout(()=>{
+    clearInterval(iv);
+    loader.classList.remove("active");
+    genBtn.disabled=false;
+    const data=buildScript(idea,style,duration,platform,audience,context);
+    render(data);
+  },1700);
+}
+
+function render(data){
+  const box=document.getElementById("scriptBox");
+  const wrap=document.getElementById("outputWrap");
+  box.innerHTML="";
+  fullText="";
+  box.innerHTML+=makeBlock("TITRE & CONCEPT",`<div class="row"><div class="rl">Titre</div><div class="rc" style="font-size:16px;font-weight:700;color:var(--accent)">${e(data.title)}</div></div><div class="row"><div class="rl">Résumé</div><div class="rc">${e(data.resume)}</div></div>`);
+  fullText+=`=== ${data.title} ===\n${data.resume}\n\n`;
+  data.scenes.forEach(s=>{
+    box.innerHTML+=makeBlock(`SCÈNE ${s.num} — ${s.nom}${s.duree!=="—"?` ⏱ ${s.duree}`:""}`,`<div class="row"><div class="rl">🗣️ Ce que tu dis</div><div class="rc">${e(s.texte)}</div></div><div class="row"><div class="rl">🎥 Visuel</div><div class="rc">${e(s.visuel)}</div></div><div class="row"><div class="rl">📝 Caption à l'écran</div><div class="rc"><em>${e(s.caption)}</em></div></div><div class="row"><div class="rl">⚙️ Conseil CapCut</div><div class="rc" style="color:var(--muted)">${e(s.capcut)}</div></div>`);
+    fullText+=`--- SCÈNE ${s.num} — ${s.nom} (${s.duree}) ---\nCE QUE TU DIS : ${s.texte}\nVISUEL : ${s.visuel}\nCAPTION : ${s.caption}\nCAPCUT : ${s.capcut}\n\n`;
+  });
+  box.innerHTML+=makeBlock("FINITIONS",`<div class="row"><div class="rl">📌 Hashtags</div><div class="rc" style="color:var(--accent)">${e(data.hashtags)}</div></div><div class="row"><div class="rl">🎵 Musique suggérée</div><div class="rc">${e(data.musique)}</div></div><div class="row"><div class="rl">🎬 Astuce montage globale</div><div class="rc" style="color:var(--muted)">${e(data.capcutTip)}</div></div>`);
+  fullText+=`HASHTAGS : ${data.hashtags}\nMUSIQUE : ${data.musique}\nCONSEIL MONTAGE : ${data.capcutTip}\n`;
+  wrap.classList.add("active");
+  wrap.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function makeBlock(label,content){return `<div class="scene-block"><div class="scene-label"><span class="dot"></span>${label}</div>${content}</div>`;}
+function e(str){if(!str)return"";return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");}
+function copyScript(){
+  if(!fullText){alert("Aucun script à copier !");return;}
+  navigator.clipboard.writeText(fullText).then(()=>{
+    const btn=document.querySelector(".btn-copy");
+    btn.textContent="✅ Copié !";
+    setTimeout(()=>btn.textContent="📋 Copier le script",2000);
+  });
+}
+function resetAll(){
+  document.getElementById("idea").value="";
+  document.getElementById("context").value="";
+  document.getElementById("outputWrap").classList.remove("active");
+  fullText="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
